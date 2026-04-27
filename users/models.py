@@ -1,6 +1,8 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from phonenumber_field.modelfields import PhoneNumberField
+from django.db.models.signals import pre_save
+from django.dispatch import receiver
 
 class BaseModel(models.Model):
 
@@ -41,9 +43,3 @@ class Product(BaseModel):
 
     def __str__(self):
         return self.name
-
-    
-    def generate_product_id(self):
-        
-        self.product_id = f"PROD-{self.id:04d}"
-        self.save()
