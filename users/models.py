@@ -13,14 +13,15 @@ class BaseModel(models.Model):
         abstract = True
 
 class User(AbstractUser):
-    pass
+    
+    phone_number = models.CharField(max_length=15,unique=True)
 
 
 class Customer(BaseModel):
     name = models.CharField(max_length=255)
     description = models.TextField(blank=True, null=True)
     email = models.EmailField(unique=True)
-    phone_number = PhoneNumberField(unique=True)
+    phone_number = models.CharField(max_length=15,unique=True)
 
     def __str__(self):
         return self.name

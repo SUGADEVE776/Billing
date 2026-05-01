@@ -16,15 +16,18 @@ from rest_framework.permissions import AllowAny
 
 class UserSignupView(APIView):
 
-    def post(self, request, *args, **kwargs):
+    def post(self, request):
         
         data = request.data
         serializer = UserSignupSerializer(data=data)
         if serializer.is_valid():
+            data = serializer.validated_data
             User.objects.create_user(
-                username=serializer.validated_data['username'],
-                email=serializer.validated_data['email'],
-                password=serializer.validated_data['password']
+                first_name=data['first_name'],
+                last_name=data["last_name"],
+                username=data['phone_number'],
+                phone_number=data["phone_number"],
+                password=data['password']
             )
             return Response({"message": "User created successfully."}, status=201)
         else:   

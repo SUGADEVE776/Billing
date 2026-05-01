@@ -40,7 +40,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'rest_framework_simplejwt',
-    'users'
+    'users',
+    'corsheaders',
 ]
 
 MIDDLEWARE = [
@@ -148,5 +149,5 @@ SIMPLE_JWT = {
 
 
 CORS_ORIGIN_WHITELIST = [
-    'http://localhost:5173/',
+    'http://localhost:5173',
 ]
